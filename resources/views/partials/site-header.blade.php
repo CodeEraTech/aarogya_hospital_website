@@ -13,6 +13,7 @@
         </span>
         <nav aria-label="Utility">
             @foreach(array_filter([
+            ['label' => 'Government Departments', 'url' => route('empanelled-corporate', ['slug' => 'government-departments'])],
             ['label' => 'OPD Schedule', 'url' => route('opd-schedule')],
             ['label' => 'Feedback', 'url' => route('feedback.create')],
             ['label' => 'Contact', 'url' => route('contact')],
@@ -34,10 +35,11 @@
             <a href="{{ route('testimonials') }}" @class(['active'=> request()->routeIs('testimonials')])>Testimonials</a>
             <a href="{{ route('blogs.index') }}" @class(['active'=> request()->routeIs('blogs.*')])>Blogs</a>
             <a href="{{ route('gallery') }}" @class(['active'=> request()->routeIs('gallery')])>Gallery</a>
-            <details class="nav-dropdown @if(request()->routeIs('empanelled-corporate')) active @endif">
+            <a href="{{ route('empanelled-corporate', ['slug' => 'tpas']) }}" @class(['active'=> request()->routeIs('empanelled-corporate')])>TPS's</a>
+            <!-- <details class="nav-dropdown @if(request()->routeIs('empanelled-corporate')) active @endif">
                 <summary class="nav-dropdown-toggle">Empanelled Corporate <span class="nav-chevron" aria-hidden="true"></span></summary>
                 <div class="nav-dropdown-menu">@foreach(config('empanelled') as $item)<a href="{{ route('empanelled-corporate', ['slug' => $item['slug']]) }}">{{ $item['name'] }}</a>@endforeach</div>
-            </details>
+            </details> -->
             <a href="{{ route('contact') }}" @class(['active'=> request()->routeIs('contact')])>Contact</a>
         </nav>
         <a class="btn btn-primary header-cta" href="{{ route('appointment.create') }}" aria-label="Book Appointment">Book Appointment <svg class="inline-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M10 5l5 5-5 5"/></svg></a>

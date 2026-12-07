@@ -38,7 +38,6 @@ Route::get('/', function () {
         'services' => Service::where('status', 'Active')
             ->orderBy('sort_order')
             ->orderBy('name')
-            ->limit(4)
             ->get(),
         'stats' => Setting::whereIn('key', ['stat_find_doctor', 'stat_opd_hours', 'stat_connect_with_us','stat_our_location'])->pluck('value', 'key'),
     ]);
