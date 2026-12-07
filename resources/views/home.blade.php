@@ -9,9 +9,6 @@
     <div class="hero-carousel">
         @foreach($slides as $index => $slide)
         <div class="hero-slide @if($index === 0) active @endif" data-slide="{{ $index }}">
-            @if($slide->image)
-            <div class="hero-background" style="background-image: url('{{ asset($slide->image) }}')"></div>
-            @endif
             <div class="wrap hero-grid">
                 <div class="hero-copy">
                     @if($slide->slug)
@@ -29,6 +26,9 @@
                     </div>
                 </div>
             </div>
+            @if($slide->image)
+            <img class="hero-background" src="{{ asset($slide->image) }}" alt="">
+            @endif
         </div>
         @endforeach
     </div>
@@ -53,7 +53,6 @@
     @endif
     @else
     <div class="hero-slide active">
-        <div class="hero-background" style="background-image: url('/assets/hospital/images/aarogya-hero.jpg')"></div>
         <div class="wrap hero-grid">
             <div class="hero-copy">
                 <div class="eyebrow">WELCOME TO BETTER CARE</div>
@@ -63,6 +62,7 @@
                 <div class="hero-points"><span><i aria-hidden="true">&#9825;</i>World-Class<br>Technology</span><span><i aria-hidden="true">&#9813;</i>Experienced<br>Specialists</span><span><i aria-hidden="true">&#9827;</i>Personalised<br>Care</span><span><i aria-hidden="true">&#10023;</i>Better<br>Outcomes</span></div>
             </div>
         </div>
+        <img class="hero-background" src="/assets/hospital/images/aarogya-hero.jpg" width="1774" height="887" alt="">
     </div>
     @endif
 </section>
